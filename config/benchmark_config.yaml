@@ -46,14 +46,14 @@ logging:
 # Default test user configuration
 test_users:
   admin:
-    email: "admin@benchmark.local"
-    password: "benchmark_admin_password_123"
-    name: "Benchmark Admin"
+    email: "jamescklim@gmail.com"
+    password: "Limj3579"
+    name: "Admin"
     role: "admin"
   
   user_template:
-    email_pattern: "user{n}@benchmark.local"
-    password: "benchmark_user_password_123"
+    email_pattern: "test@mantle.com"
+    password: "Welcome123"
     name_pattern: "Test User {n}"
     role: "user"
 

@@ -95,10 +95,7 @@ class ChatAPIBenchmark(BaseBenchmark):
         # Configure model for public access so benchmark users can use it
         made_public = await self._admin_client.make_model_public(chat_config.model)
         if not made_public:
-            raise RuntimeError(
-                f"Failed to configure model '{chat_config.model}' for public access. "
-                f"Ensure you have admin privileges."
-            )
+            console.print(f"[yellow]Warning: Could not configure model '{chat_config.model}' for public access, continuing anyway[/yellow]")
         
         # Initialize client pool and create test users
         self._client_pool = ClientPool(

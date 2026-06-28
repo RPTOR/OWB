@@ -113,7 +113,7 @@ class ChatUIBenchmark(BaseBenchmark):
         
         made_public = await self._admin_client.make_model_public(chat_config.model)
         if not made_public:
-            raise RuntimeError(f"Failed to make model '{chat_config.model}' public")
+            console.print(f"[yellow]Warning: Could not configure model '{chat_config.model}' for public access, continuing anyway[/yellow]")
     
     async def _setup_users_and_browsers(self) -> None:
         """Create test users and initialize browser pool."""

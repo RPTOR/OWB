@@ -502,15 +502,31 @@ class OpenWebUIClient:
             )
             
             if response.status_code == 200:
-                # Model config exists, update it
                 existing = response.json()
+                
+                # Check if already public via access_grants
+                access_grants = existing.get("access_grants", [])
+                for grant in access_grants:
+                    if (grant.get("principal_id") == "*" and 
+                        grant.get("permission") == "read"):
+                        return True
+                
+                # Model config exists, update it
                 update_payload = {
                     "id": model_id,
+                    "user_id": existing.get("user_id"),
                     "base_model_id": existing.get("base_model_id", model_id),
                     "name": existing.get("name", model_id),
                     "params": existing.get("params", {}),
                     "meta": existing.get("meta", {}),
                     "access_control": None,  # None = public access
+                    "access_grants": [{
+                        "resource_type": "model",
+                        "resource_id": model_id,
+                        "principal_type": "user",
+                        "principal_id": "*",
+                        "permission": "read",
+                    }],
                 }
                 response = await self.client.post(
                     "/api/v1/models/model/update",
